@@ -65,12 +65,43 @@ It lets you write instructions like source code documentation—and the AI under
 
 ---
 
+## 🧪 Minimal Usage Example
+
+Copy this block into your GPT session:
+
+```cpp
+/**
+ * @promptdox_list
+ * @version 1.1
+ * @auto_execute true
+ */
+
+/**
+ * @task product_tagline
+ * @brief Create three short taglines for a denim product
+ * @details
+ * - Tone: simple, practical, retail-ready
+ * - Audience: everyday shoppers
+ * - Avoid: luxury wording or technical jargon
+ * @output text
+ */
+```
+
+Expected result:
+
+```text
+The AI should return three short, practical tagline options for the denim product.
+```
+
+---
+
 ## 📂 Files
 
 | File | Description |
 |---|---|
 | `docs/spec-v1.1.md` | Full Japanese specification |
 | `README.md` | English project overview |
+| `LICENSE` | MIT License |
 
 ---
 
@@ -87,7 +118,6 @@ Licensed under MIT
 - Add English spec: `docs/spec-en.md`
 - Add Shields.io badges, such as version and MIT License
 - Add GitHub Topics: `prompt-format`, `gpt`, `doxygen`
-- Add a short usage example at the end of this README
 
 ---
 
