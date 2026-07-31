@@ -1,15 +1,15 @@
-# PromptDox-List: Structured Prompt Format Specification (v1.1)
+# PromptDox-List: AI Task Instruction Format Specification (v1.1)
 
 ## 📘 Overview
-**PromptDox-List** is a lightweight, GPT-friendly format inspired by Doxygen. It allows users to describe multiple tasks in a structured, readable format that GPT can understand and execute.
+**PromptDox-List** is a prompt format based on Doxygen syntax that lets users give multiple tasks to GPTs or AI agents at once. It is beginner-friendly and makes it possible to describe multiple instructions structurally within a single code block.
 
 ---
 
 ## ✅ Purpose
 
-- Structure multiple instructions in a single prompt
-- Clearly define each task's goal, detail, and output type
-- Auto-execute tasks if `@auto_execute` is enabled
+- Group multiple actions for GPT into a single instruction
+- Clearly structure each task's goal, details, and output type
+- Execute tasks immediately when `@auto_execute` is enabled
 
 ---
 
@@ -36,11 +36,11 @@
 
 ## 🧠 GPT Interpretation Flow
 
-1. Detects `@promptdox_list` → enters multi-task mode
-2. Parses each `@task` block one by one
-3. Executes task based on `@output` type
-4. Automatically processes tasks if `@auto_execute` is set to true
-5. Can internally mark tasks as completed (future enhancement)
+1. Detect `@promptdox_list` → enter multi-task mode
+2. Process each `@task` block in order
+3. Use the appropriate AI mode for the `@output` type (for example, image generation)
+4. Execute the tasks immediately when `@auto_execute true` is set
+5. Task completion may be tracked internally in logs or memory (future enhancement)
 
 ---
 
@@ -48,10 +48,10 @@
 
 | Tag             | Description                                     |
 |----------------|-------------------------------------------------|
-| `@promptdox_list` | Marks the start of a multi-task list           |
+| `@promptdox_list` | Marks the prompt as a multi-task list          |
 | `@version`        | Format version                                 |
-| `@auto_execute`   | true/false to allow automatic task execution   |
-| `@task`           | Unique ID or name for each task                |
+| `@auto_execute`   | Controls immediate execution with true/false   |
+| `@task`           | Identifier or name for each task               |
 | `@brief`          | Short summary of the task                      |
 | `@details`        | Detailed task description (list or text)       |
 | `@output`         | Output type (image, text, code, etc.)          |
@@ -68,32 +68,33 @@
  */
 
 /**
- * @task spring_background
+ * @task background_spring
  * @brief Spring fashion POP background
  * @details
  * - Size: 640x640
- * - Pastel watercolor, soft lace pattern
- * - PNG format, transparent, seamless
+ * - Watercolor style with soft lace
+ * - PNG, transparent, seamless
  * @output image
  */
 
 /**
  * @task logo_frame
- * @brief Logo frame for photo
+ * @brief Border image for a photo frame
  * @details
  * - Size: 800x1600
- * - Decorative edges, center left blank
+ * - Border only, center left blank
+ * - Spring-themed decorations
  * @output image
  */
 
 /**
  * @task headline_text
- * @brief Headline text image
+ * @brief Generate a headline text image
  * @details
- * - Text: Spring Lace Item Feature
+ * - Headline: Spring Lace Item Feature
  * - Size: 1536x97
  * - Font: gentle and feminine
- * - Format: PNG with transparency
+ * - PNG, transparent
  * @output image
  */
 ```
@@ -104,17 +105,17 @@
 
 | Tag             | Purpose                                          |
 |----------------|--------------------------------------------------|
-| `@priority`     | Execution priority (high / medium / low)         |
-| `@depends_on`   | Task dependencies                                |
-| `@group`        | Category tag (image / text / system)             |
+| `@priority`     | Execution priority (for example, high / medium / low) |
+| `@depends_on`   | Dependency on another task (for example, task002 depends_on task001) |
+| `@group`        | Task category (for example, image / text / cleanup) |
 | `@deadline`     | Optional execution deadline (e.g., 2025-04-10)   |
 
 ---
 
-## 👤 Author
+## 👤 Credits
 
 ```
-PromptDox™ - Structured Prompt Format for GPT Tasks  
+PromptDox™ - AI Task Instruction Format
 Created by: Community Developers  
 Version: 1.1 / April 2025
 ```
@@ -123,9 +124,9 @@ Version: 1.1 / April 2025
 
 ## 🌍 Use Cases
 
-- Notion or GitHub integrated AI workflows  
-- GPT-4-turbo prompt engineering  
-- Task list automation and documentation
+- AI workflow management through Notion or GitHub integrations
+- Project-based task descriptions and reviews
+- Tools that let ChatGPT read specifications and process tasks in batches
 
 ---
 
@@ -141,3 +142,7 @@ Set `@auto_execute true` and output as images.
 3. Headline image: "Spring Lace Item Feature" (1536x97)
 ```
 
+---
+
+🧭 PromptDox is a new language for writing a blueprint of your conversation with GPT.
+Let's build the world's first instruction-comment language together.

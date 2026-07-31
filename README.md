@@ -1,9 +1,12 @@
 # PromptDox™
 
+[![Specification: v1.1](https://img.shields.io/badge/spec-v1.1-blue.svg)](docs/spec-en.md)
+[![License: MIT](https://img.shields.io/github/license/sakanakko/promptdox)](LICENSE)
+
 A Doxygen-inspired structured prompt format for GPT agents.  
 Write what you want the AI to do—clearly, repeatably, and automatically.
 
-📘 [Spec v1.1 - 日本語仕様書はこちら](docs/spec-v1.1.md)
+📘 [English specification v1.1](docs/spec-en.md) · [日本語仕様書 v1.1](docs/spec-v1.1.md)
 
 ---
 
@@ -28,21 +31,22 @@ It lets you write instructions like source code documentation—and the AI under
  */
 
 /**
- * @task spring_background
- * @brief Create a spring fashion background
+ * @task background_spring
+ * @brief Spring fashion POP background
  * @details
  * - Size: 640x640
- * - Pastel watercolor with lace
- * - Seamless PNG, transparent
+ * - Watercolor style with soft lace
+ * - PNG, transparent, seamless
  * @output image
  */
 
 /**
  * @task logo_frame
- * @brief Frame image for photos
+ * @brief Border image for a photo frame
  * @details
  * - Size: 800x1600
- * - Spring-like decor, center blank
+ * - Border only, center left blank
+ * - Spring-themed decorations
  * @output image
  */
 ```
@@ -100,6 +104,7 @@ The AI should return three short, practical tagline options for the denim produc
 | File | Description |
 |---|---|
 | `docs/spec-v1.1.md` | Full Japanese specification |
+| `docs/spec-en.md` | Full English specification |
 | `README.md` | English project overview |
 | `LICENSE` | MIT License |
 
@@ -110,14 +115,6 @@ The AI should return three short, practical tagline options for the denim produc
 PromptDox™  
 Created by [sakanakko]  
 Licensed under MIT
-
----
-
-## 🔁 Future Ideas
-
-- Add English spec: `docs/spec-en.md`
-- Add Shields.io badges, such as version and MIT License
-- Add GitHub Topics: `prompt-format`, `gpt`, `doxygen`
 
 ---
 
